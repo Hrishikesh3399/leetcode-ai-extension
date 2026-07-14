@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode AI Companion",
+  "version": "1.0",
+  "description": "Extracts LeetCode problems and generates AI solutions with Gemini",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/problems/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
